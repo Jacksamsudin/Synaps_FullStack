@@ -14,7 +14,7 @@ export class TasksService {
   async create(createTaskDto: CreateTaskDto) {
     const deadline = new Date(createTaskDto.deadline);
 
-    // Pertahankan validasi duplikasi dari implementasi Pekan 9.
+    
     const duplicate = await this.prisma.task.findFirst({
       where: {
         judul: { equals: createTaskDto.judul, mode: 'insensitive' },
@@ -107,7 +107,6 @@ export class TasksService {
   }
 
   async remove(id: number) {
-    // Cek dahulu agar respons 404 tetap sama seperti implementasi sebelumnya.
     await this.findOne(id);
 
     return this.prisma.task.delete({
