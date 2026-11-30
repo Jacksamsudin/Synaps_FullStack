@@ -1,0 +1,19 @@
+
+# Environment variables
+be/.env
+be/.env.*
+
+# Dependencies
+be/node_modules/
+fe/node_modules/
+
+# Build output
+be/dist/
+fe/dist/
+
+# Debug logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
