@@ -765,4 +765,23 @@ textarea:focus-visible {
     .form-actions {
         flex-direction: column
     }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin-top: 24px;
+        padding: 16px 0;
+    }
+
+    .pagination span {
+        font-size: 14px;
+        color: #777;
+    }
+
+    .pagination button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
 }

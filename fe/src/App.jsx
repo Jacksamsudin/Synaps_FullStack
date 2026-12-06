@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { filterTasks } from "./utils/taskUtils.js";
 import {
   BookOpenCheck,
   CalendarDays,
@@ -12,23 +13,47 @@ import TaskSummary from "./components/TaskSummary.jsx";
 import TaskForm from "./components/TaskForm.jsx";
 import TaskList from "./components/TaskList.jsx";
 import EmptyState from "./components/EmptyState.jsx";
+import LoginForm from "./components/loginForm.jsx";
 
 import {
   getTasks,
   createTask,
   updateTask,
   deleteTask,
+  getToken,
+  loginUser,
 } from "./services/api.js";
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
   const [activePage, setActivePage] = useState("dashboard");
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState("Semua Status");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Mengambil data tugas dari backend
+  const pageSize = 5;
+
+  // Debouncing pencarian selama 300 ms
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  // Kembali ke halaman pertama saat filter berubah
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [debouncedSearch, statusFilter]);
+
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => Boolean(getToken())
+  );
+
   async function loadTasks() {
     try {
       setLoading(true);
@@ -42,10 +67,22 @@ export default function App() {
       setLoading(false);
     }
   }
+  async function handleLogin(email, password) {
+    try {
+      setError("");
 
+      await loginUser(email, password);
+
+      setIsAuthenticated(true);
+    } catch (err) {
+      setError(err.message || "Login gagal");
+    }
+  }
   useEffect(() => {
-    loadTasks();
-  }, []);
+    if (isAuthenticated) {
+      loadTasks();
+    }
+  }, [isAuthenticated]);
 
   const summary = useMemo(
     () => ({
@@ -61,22 +98,20 @@ export default function App() {
   );
 
   const filteredTasks = useMemo(
-    () =>
-      tasks.filter((task) => {
-        const keyword = search.toLowerCase();
-
-        const matchesSearch =
-          task.title.toLowerCase().includes(keyword) ||
-          task.course.toLowerCase().includes(keyword);
-
-        const matchesStatus =
-          statusFilter === "Semua Status" ||
-          task.status === statusFilter;
-
-        return matchesSearch && matchesStatus;
-      }),
-    [tasks, search, statusFilter]
+    () => filterTasks(tasks, debouncedSearch, statusFilter),
+    [tasks, debouncedSearch, statusFilter]
   );
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredTasks.length / pageSize)
+  );
+
+  const paginatedTasks = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+
+    return filteredTasks.slice(start, start + pageSize);
+  }, [filteredTasks, currentPage]);
 
   // POST: Menambahkan tugas
   async function addTask(newTask) {
@@ -137,6 +172,17 @@ export default function App() {
     }
   }
 
+  if (!isAuthenticated) {
+    return (
+      <div className="app-shell">
+        <LoginForm
+          onLogin={handleLogin}
+          error={error}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <Header
@@ -153,8 +199,8 @@ export default function App() {
               {activePage === "add"
                 ? "Catat tugas baru."
                 : activePage === "tasks"
-                ? "Semua tugasmu."
-                : "Halo, Tegar!"}
+                  ? "Semua tugasmu."
+                  : "Halo, Tegar!"}
             </h1>
 
             <p className="welcome-copy">
@@ -241,17 +287,49 @@ export default function App() {
 
             {loading ? (
               <p className="muted">Memuat data tugas...</p>
+
             ) : filteredTasks.length > 0 ? (
-              <TaskList
-                tasks={
-                  activePage === "dashboard"
-                    ? filteredTasks.slice(0, 5)
-                    : filteredTasks
-                }
-                onDeleteTask={handleDeleteTask}
-                onUpdateStatus={handleUpdateStatus}
-              />
+              <>
+                <TaskList
+                  tasks={
+                    activePage === "dashboard"
+                      ? filteredTasks.slice(0, 5)
+                      : paginatedTasks
+                  }
+                  onDeleteTask={handleDeleteTask}
+                  onUpdateStatus={handleUpdateStatus}
+                />
+
+                {activePage === "tasks" && totalPages > 1 && (
+                  <div className="pagination">
+                    <button
+                      className="secondary-button"
+                      disabled={currentPage === 1}
+                      onClick={() =>
+                        setCurrentPage((p) => p - 1)
+                      }
+                    >
+                      Sebelumnya
+                    </button>
+
+                    <span>
+                      Halaman {currentPage} dari {totalPages}
+                    </span>
+
+                    <button
+                      className="secondary-button"
+                      disabled={currentPage === totalPages}
+                      onClick={() =>
+                        setCurrentPage((p) => p + 1)
+                      }
+                    >
+                      Selanjutnya
+                    </button>
+                  </div>
+                )}
+              </>
             ) : (
+
               <EmptyState
                 message={
                   tasks.length === 0
