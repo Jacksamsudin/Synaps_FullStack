@@ -1,11 +1,5 @@
 import { CalendarDays, Check, Trash2 } from "lucide-react";
-
-function formatDate(date) {
-  if (!date) return "Belum ditentukan";
-  return new Date(`${date}T00:00:00`).toLocaleDateString("id-ID", {
-    day: "numeric", month: "short", year: "numeric"
-  });
-}
+import { formatDate } from "../utils/taskUtils.js";
 
 export default function TaskList({ tasks, onDeleteTask, onUpdateStatus }) {
   return (

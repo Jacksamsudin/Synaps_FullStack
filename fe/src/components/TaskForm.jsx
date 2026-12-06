@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, Save } from "lucide-react";
+import { validateTaskForm } from "../utils/taskUtils.js";
 
 const emptyForm = {
   title: "", course: "", deadline: "", priority: "Sedang",
@@ -15,16 +16,27 @@ export default function TaskForm({ onAddTask, onCancel }) {
     setForm((current) => ({ ...current, [name]: value }));
   }
 
+
   function handleSubmit(event) {
     event.preventDefault();
-    if (!form.title.trim() || !form.course || !form.deadline) {
-      setError("Mohon isi judul, mata kuliah, dan deadline.");
+
+    const validationError = validateTaskForm(form);
+
+    if (validationError) {
+      setError(validationError);
       return;
     }
-    onAddTask({ ...form, title: form.title.trim(), description: form.description.trim() });
+
+    onAddTask({
+      ...form,
+      title: form.title.trim(),
+      description: form.description.trim()
+    });
+
     setForm(emptyForm);
     setError("");
   }
+
 
   return (
     <section className="panel form-panel">
