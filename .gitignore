@@ -1,18 +1,24 @@
 
-# Environment variables
-be/.env
-be/.env.*
-
 # Dependencies
-be/node_modules/
-fe/node_modules/
+node_modules/
 
-# Build output
-be/dist/
-fe/dist/
+# Build
+dist/
+build/
+coverage/
+.vite/
 
-# Debug logs
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
 *.log
+
+# Temporary files
+*.zip
+*.tsbuildinfo
 
 # Operating system
 .DS_Store

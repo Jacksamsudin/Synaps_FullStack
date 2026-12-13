@@ -9,6 +9,36 @@ Synaps merupakan aplikasi pengelolaan tugas kuliah yang membantu mahasiswa menca
 
 Backend menyediakan REST API untuk operasi CRUD (Create, Read, Update, Delete).
 
+BAB 12 — Testing dan Optimisasi Performa
+
+1. Unit Testing
+
+Pengujian menggunakan Vitest terhadap tiga fungsi JavaScript:
+
+validateTaskForm()
+
+filterTasks()
+
+formatDate()
+
+Total pengujian: 9 test case. Hasil: 9 test berhasil.
+
+2. Optimisasi Performa
+
+Debouncing: Menggunakan jeda 300 milidetik pada pencarian agar proses filter tidak dilakukan pada setiap ketikan.
+
+Pagination: Membatasi tampilan daftar menjadi 5 tugas per halaman untuk mengurangi jumlah elemen yang dirender sekaligus.
+
+3. Lighthouse
+
+Skor sebelum optimisasi: 100
+
+Skor sesudah optimisasi: (isi sesuai hasil audit terbaru).
+
+4. Dokumentasi
+
+Screenshot hasil unit testing, Lighthouse sebelum dan sesudah optimisasi, serta tampilan aplikasi desktop dan mobile tersedia di folder docs/screenshots.
+
 ## Teknologi
 
 - NestJS
