@@ -43,7 +43,19 @@ export async function loginUser(email, password) {
   sessionStorage.setItem(TOKEN_KEY, data.accessToken);
 
   return data;
+
+
 }
+
+
+
+export async function parseTaskWithAI(prompt) {
+  return request(`${API_BASE_URL}/ai/parse-task`, {
+    method: "POST",
+    body: JSON.stringify({ prompt }),
+  });
+}
+
 
 function formatTask(task) {
   return {
