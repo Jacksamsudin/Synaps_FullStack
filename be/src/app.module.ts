@@ -1,7 +1,6 @@
 
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { ThrottlerModule } from '@nestjs/throttler';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -16,14 +15,6 @@ import { AiModule } from './ai/ai.module.js';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-
-    ThrottlerModule.forRoot([
-      {
-        ttl: 60000,
-        limit: 10,
-      },
-    ]),
-
     PrismaModule,
     TasksModule,
     AuthModule,
