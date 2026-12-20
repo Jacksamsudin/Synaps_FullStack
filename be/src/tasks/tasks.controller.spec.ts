@@ -1,9 +1,9 @@
 
 import { Test, TestingModule } from '@nestjs/testing';
 import { JwtService } from '@nestjs/jwt';
-import { PrismaService } from '../prisma/prisma.service';
-import { TasksController } from './tasks.controller';
-import { TasksService } from './tasks.service';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { TasksController } from './tasks.controller.js';
+import { TasksService } from './tasks.service.js';
 
 describe('TasksController', () => {
   let controller: TasksController;

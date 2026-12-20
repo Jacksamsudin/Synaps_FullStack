@@ -7,11 +7,11 @@ import {
 } from '@nestjs/common';
 
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 
-import { AiService } from './ai.service';
-import type { TaskDraft } from './ai.service';
-import { ParseTaskDto } from './dto/parse-task.dto';
+import { AiService } from './ai.service.js';
+import type { TaskDraft } from './ai.service.js';
+import { ParseTaskDto } from './dto/parse-task.dto.js';
 
 @Controller('ai')
 @UseGuards(JwtAuthGuard, ThrottlerGuard)
