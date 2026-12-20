@@ -9,16 +9,19 @@ async function bootstrap() {
 
   app.use(helmet());
 
- 
-app.enableCors({
-  origin: [
-    'http://localhost:5173',
-    'http://localhost:4173',
-  ],
-  methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-});
 
+  const allowedOrigins = (
+    process.env.FRONTEND_URL ??
+    'http://localhost:5173,http://localhost:4173'
+  )
+    .split(',')
+    .map((origin) => origin.trim());
+
+  app.enableCors({
+    origin: allowedOrigins,
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({
