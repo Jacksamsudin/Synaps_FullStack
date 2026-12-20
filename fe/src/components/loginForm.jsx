@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { LogIn } from "lucide-react";
 
+
 export default function LoginForm({ onLogin, error }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -74,6 +75,10 @@ export default function LoginForm({ onLogin, error }) {
               {loading ? "Memproses..." : "Login"}
             </button>
           </div>
+
+          <p className="muted full">
+            Akun uji coba: prod.test1@gmail.com / Synaps123!
+          </p>
         </form>
       </section>
     </main>
