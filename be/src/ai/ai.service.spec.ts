@@ -1,6 +1,6 @@
 
 import { ConfigService } from '@nestjs/config';
-import { AiService } from './ai.service';
+import { AiService } from './ai.service.js';
 
 describe('AiService - normalize', () => {
   let service: AiService;
